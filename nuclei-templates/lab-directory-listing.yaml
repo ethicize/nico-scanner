@@ -1,0 +1,20 @@
+id: lab-directory-listing
+
+info:
+  name: 目录可遍历
+  author: pi-vulnscan
+  severity: medium
+  description: 备份/管理目录返回 Index of，可直接下载文件
+  tags: misconfig,listing,lab
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/backup/"
+      - "{{BaseURL}}/admin/"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["Index of"]

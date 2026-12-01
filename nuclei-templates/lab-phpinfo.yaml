@@ -1,0 +1,19 @@
+id: lab-phpinfo
+
+info:
+  name: phpinfo 页面暴露
+  author: pi-vulnscan
+  severity: high
+  description: phpinfo 泄露路径、扩展与环境变量
+  tags: exposure,phpinfo,lab
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/phpinfo.php"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["PHP Version"]

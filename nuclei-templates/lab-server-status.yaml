@@ -1,0 +1,19 @@
+id: lab-server-status
+
+info:
+  name: Apache status 页面暴露
+  author: pi-vulnscan
+  severity: medium
+  description: server-status 泄露请求与客户端地址
+  tags: misconfig,apache,lab
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/server-status"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["Apache Server Status"]

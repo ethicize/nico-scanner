@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "vulnscan": {
+      "command": "python",
+      "args": ["mcp/vulnscan_server.py"],
+      "cwd": ".",
+      "exposure": "direct",
+      "timeout": 300,
+      "description": "授权靶场漏洞扫描：内置检查 + nuclei 自定义模板（仅限本机/私网）"
+    },
+    "reportgen": {
+      "command": "python",
+      "args": ["mcp/report_server.py"],
+      "cwd": ".",
+      "exposure": "direct",
+      "timeout": 120,
+      "description": "报告生成：把扫描结果渲染成 md/txt/docx/pptx"
+    }
+  }
+}

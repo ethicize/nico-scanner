@@ -1,0 +1,20 @@
+# 运行时产物
+logs/
+reports/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# pi 本地凭据（永远不要提交）
+auth.json
+models-store.json
+trust.json

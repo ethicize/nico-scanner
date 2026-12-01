@@ -1,0 +1,18 @@
+id: lab-version-disclosure
+
+info:
+  name: 版本信息泄露
+  author: pi-vulnscan
+  severity: low
+  description: 响应头暴露 Apache/PHP 具体版本
+  tags: misconfig,banner,lab
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers-condition: and
+    matchers:
+      - type: regex
+        part: header
+        regex: ["(?i)Server: Apache/[0-9.]+", "(?i)X-Powered-By: PHP/[0-9.]+"]

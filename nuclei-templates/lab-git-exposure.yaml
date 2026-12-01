@@ -1,0 +1,21 @@
+# 自定义 nuclei 模板：只覆盖本地靶场的已知缺陷，跑得快、结果稳定。
+# 用法：nuclei -u http://127.0.0.1:8090 -t nuclei-templates/ -jsonl
+id: lab-git-exposure
+
+info:
+  name: Git 目录暴露
+  author: pi-vulnscan
+  severity: high
+  description: /.git/ 可访问，攻击者可还原源码与提交历史
+  tags: exposure,git,lab
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.git/HEAD"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        words: ["ref: refs/"]

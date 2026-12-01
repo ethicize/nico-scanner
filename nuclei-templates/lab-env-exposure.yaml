@@ -1,0 +1,19 @@
+id: lab-env-exposure
+
+info:
+  name: .env 文件泄露
+  author: pi-vulnscan
+  severity: high
+  description: 环境变量文件可直接下载，常含数据库口令
+  tags: exposure,env,lab
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.env"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: regex
+        regex: ["(?m)^[A-Z_]+=.+"]

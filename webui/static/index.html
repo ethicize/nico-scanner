@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>nico · 漏洞扫描智能体</title>
+  <meta name="description" content="nico — 面向授权靶场的漏洞扫描智能体" />
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <video class="bg-video" autoplay muted loop playsinline poster="/static/logo.svg">
+    <source src="/static/bg.mp4" type="video/mp4" />
+  </video>
+  <div class="bg-overlay"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="/static/logo.svg" alt="nico" class="logo" />
+      <span class="brand-name">nico</span>
+    </div>
+    <a class="gh" href="https://github.com/ethicize/nico-scanner" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+
+  <main>
+    <section class="scan" id="scan">
+      <h1>漏洞扫描</h1>
+
+      <div class="scan-box">
+        <input id="target" type="text" placeholder="http://127.0.0.1:8090" value="http://127.0.0.1:8090" autocomplete="off" />
+        <button id="scan-btn" class="btn primary">
+          <span class="btn-label">扫描</span>
+          <span class="btn-spinner" hidden></span>
+        </button>
+      </div>
+
+      <div id="progress" class="progress" hidden>
+        <div class="steps">
+          <span class="step" data-step="builtin"><i></i>内置检查</span>
+          <span class="step" data-step="nuclei"><i></i>nuclei</span>
+          <span class="step" data-step="analyze"><i></i>分析</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+        <div class="progress-text" id="progress-text">准备中…</div>
+      </div>
+
+      <div id="error" class="error" hidden></div>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="results-head">
+        <div class="target-line" id="result-target"></div>
+        <div class="report-actions">
+          <button class="btn ghost small" id="dl-md">Markdown</button>
+          <button class="btn ghost small" id="dl-docx">Word</button>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="filters" id="filters"></div>
+          <div class="panel-meta" id="panel-meta"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="findings">
+            <thead><tr><th>等级</th><th>问题</th><th>证据</th><th>修复</th></tr></thead>
+            <tbody id="findings-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>nico</span><span class="muted">仅回环 / 私网 · 不做利用</span></footer>
+
+  <div class="drawer-mask" id="drawer-mask" hidden></div>
+  <aside class="drawer" id="drawer" hidden>
+    <button class="drawer-close" id="drawer-close">×</button>
+    <div class="sev-badge" id="drawer-sev"></div>
+    <h3 id="drawer-title"></h3>
+    <div class="drawer-block"><label>证据</label><p id="drawer-evidence"></p></div>
+    <div class="drawer-block"><label>修复建议</label><p id="drawer-fix"></p></div>
+    <div class="drawer-block"><label>规则 ID</label><p id="drawer-id" class="mono"></p></div>
+  </aside>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
